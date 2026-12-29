@@ -12,6 +12,9 @@ on:
         required: true
         default: 'current'
 
+permissions:
+  contents: write          # 必须显式声明，否则上传 Release 会 403
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -42,8 +45,19 @@ jobs:
             BUILD_DESKTOP=no \
             KERNEL_CONFIGURE=no
 
+      - name: Pack image
+        run: |
+          cd armbian-build/output/images
+          # 找到生成的 img 文件并压缩为 xz
+          IMG=$(ls -1 *.img | head -n1)
+          echo "IMG_NAME=$IMG" >> $GITHUB_ENV
+          xz -T0 -9 -v "$IMG"
+          echo "打包完成: ${IMG}.xz"
+          ls -lh
+
       - name: Upload Image
         uses: actions/upload-artifact@v4
         with:
           name: tqc-a01-armbian-${{ github.event.inputs.release }}
-          path: armbian-build/output/images/*.img*
+          path: armbian-build/output/images/*.img.xz
+          retention-days: 30
