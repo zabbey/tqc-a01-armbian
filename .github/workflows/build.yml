@@ -49,13 +49,6 @@ jobs:
             BUILD_DESKTOP=no \
             KERNEL_CONFIGURE=no
           
-      - name: 失败时打印关键信息
-        if: failure()
-        run: |
-          echo "=== 目标文件实际内容 ==="
-          find . -path "*/u-boot-*/arch/arm/dts/Makefile" 2>/dev/null | head -1 | \
-            xargs -I{} sed -n '675,695p' {}
-
       - name: Pack image
         id: pack
         run: |
