@@ -49,4 +49,10 @@ if [ -f "$CUSTOM_DIR/config/customize-image.sh" ]; then
     chmod +x "$BUILD_DIR/userpatches/customize-image.sh"
 fi
 
+# 7. 注入 crust 补丁
+if [ -d "$CUSTOM_DIR/patches/crust" ]; then
+    mkdir -p "$BUILD_DIR/userpatches/crust"
+    cp -rv "$CUSTOM_DIR/patches/crust/"* "$BUILD_DIR/userpatches/crust/"
+fi
+
 echo "[OK] 定制内容注入完成"
