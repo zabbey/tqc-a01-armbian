@@ -1,0 +1,49 @@
+name: Build Armbian for TQC-A01
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release (bookworm/noble/trixie)'
+        required: true
+        default: 'trixie'
+      kernel_branch:
+        description: 'Kernel branch (current/edge)'
+        required: true
+        default: 'current'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout custom repo
+        uses: actions/checkout@v4
+        with:
+          path: tqc-a01-armbian
+
+      - name: Clone Armbian build
+        run: |
+          git clone --depth=1 --single-branch --branch main \
+            https://github.com/armbian/build ../armbian-build
+
+      - name: Inject custom patches
+        run: |
+          chmod +x tqc-a01-armbian/scripts/inject.sh
+          ./tqc-a01-armbian/scripts/inject.sh ../armbian-build
+
+      - name: Build Armbian
+        run: |
+          cd ../armbian-build
+          ./compile.sh build \
+            BOARD=tqc-a01 \
+            BRANCH=${{ github.event.inputs.kernel_branch }} \
+            RELEASE=${{ github.event.inputs.release }} \
+            BUILD_MINIMAL=yes \
+            BUILD_DESKTOP=no \
+            KERNEL_CONFIGURE=no
+
+      - name: Upload Image
+        uses: actions/upload-artifact@v4
+        with:
+          name: tqc-a01-armbian-${{ github.event.inputs.release }}
+          path: armbian-build/output/images/*.img*
