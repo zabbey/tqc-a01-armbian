@@ -49,23 +49,12 @@ jobs:
             BUILD_DESKTOP=no \
             KERNEL_CONFIGURE=no
           
-      - name: 失败时收集调试文件
+      - name: 失败时打印关键信息
         if: failure()
         run: |
-          mkdir -p debug
-          cp armbian-build/output/logs/compile_*.log debug/ 2>/dev/null || true
-          grep -n "sun50i-h6-tanix-tx6-mini" \
-            armbian-build/cache/sources/u-boot-*/arch/arm/dts/Makefile \
-            > debug/makefile-context.txt 2>/dev/null || true
-          ls -lh debug/
-
-      - name: 上传调试包
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: patch-debug-info
-          path: debug/
-          retention-days: 7
+          echo "=== 目标文件实际内容 ==="
+          find . -path "*/u-boot-*/arch/arm/dts/Makefile" 2>/dev/null | head -1 | \
+            xargs -I{} sed -n '675,695p' {}
 
       - name: Pack image
         id: pack
