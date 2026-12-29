@@ -1,19 +1,41 @@
-diff -ruN a/arch/arm/dts/Makefile b/arch/arm/dts/Makefile
---- a/arch/arm/dts/Makefile	2021-09-15 06:58:10.000000000 +0800
-+++ b/arch/arm/dts/Makefile	2021-09-17 18:28:53.435658700 +0800
-@@ -680,7 +680,8 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: John Doe <john.doe@somewhere.on.planet>
+Date: Tue, 29 Dec 2026 23:06:14 +0000
+Subject: Patching u-boot sunxi64 files arch/arm/dts/Makefile
+ arch/arm/dts/sun50i-h6-tqc-a01.dts arch/arm/dts/sun50i-h6.dtsi
+ configs/tqc_a01_defconfig
+
+Signed-off-by: John Doe <john.doe@somewhere.on.planet>
+---
+ arch/arm/dts/Makefile              |   3 +-
+ arch/arm/dts/sun50i-h6-tqc-a01.dts | 255 ++++++++++
+ arch/arm/dts/sun50i-h6.dtsi        |  63 +++
+ configs/tqc_a01_defconfig          |  13 +
+ 4 files changed, 333 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm/dts/Makefile b/arch/arm/dts/Makefile
+index 37d3b6fd3cc..eeba362106e 100644
+--- a/arch/arm/dts/Makefile
++++ b/arch/arm/dts/Makefile
+@@ -638,11 +638,12 @@ dtb-$(CONFIG_MACH_SUN50I_H6) += \
+ 	sun50i-h6-orangepi-lite2.dtb \
+ 	sun50i-h6-orangepi-one-plus.dtb \
  	sun50i-h6-pine-h64.dtb \
  	sun50i-h6-pine-h64-model-b.dtb \
  	sun50i-h6-tanix-tx6.dtb \
 -	sun50i-h6-tanix-tx6-mini.dtb
 +	sun50i-h6-tanix-tx6-mini.dtb \
 +	sun50i-h6-tqc-a01.dtb
- dtb-$(CONFIG_MACH_SUN50I_H616) += \
- 	sun50i-h616-orangepi-zero2.dtb
  dtb-$(CONFIG_MACH_SUN50I) += \
-diff -ruN a/arch/arm/dts/sun50i-h6-tqc-a01.dts b/arch/arm/dts/sun50i-h6-tqc-a01.dts
---- a/arch/arm/dts/sun50i-h6-tqc-a01.dts	1970-01-01 08:00:00.000000000 +0800
-+++ b/arch/arm/dts/sun50i-h6-tqc-a01.dts	2021-09-17 14:02:00.199592900 +0800
+ 	sun50i-a64-amarula-relic.dtb \
+ 	sun50i-a64-bananapi-m64.dtb \
+ 	sun50i-a64-nanopi-a64.dtb \
+ 	sun50i-a64-oceanic-5205-5inmfd.dtb \
+diff --git a/arch/arm/dts/sun50i-h6-tqc-a01.dts b/arch/arm/dts/sun50i-h6-tqc-a01.dts
+new file mode 100644
+index 00000000000..18eed5fca96
+--- /dev/null
++++ b/arch/arm/dts/sun50i-h6-tqc-a01.dts
 @@ -0,0 +1,255 @@
 +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 +// Copyright (C) 2019 Ondřej Jirman <megous@megous.com>
@@ -270,10 +292,13 @@ diff -ruN a/arch/arm/dts/sun50i-h6-tqc-a01.dts b/arch/arm/dts/sun50i-h6-tqc-a01.
 +&usb3phy {
 +	status = "okay";
 +};
-diff -ruN a/arch/arm/dts/sun50i-h6.dtsi b/arch/arm/dts/sun50i-h6.dtsi
---- a/arch/arm/dts/sun50i-h6.dtsi	2021-09-15 06:58:10.000000000 +0800
-+++ b/arch/arm/dts/sun50i-h6.dtsi	2021-09-17 17:10:25.858040900 +0800
-@@ -16,6 +16,16 @@
+diff --git a/arch/arm/dts/sun50i-h6.dtsi b/arch/arm/dts/sun50i-h6.dtsi
+index 6febed20cb4..1d4ce671d59 100644
+--- a/arch/arm/dts/sun50i-h6.dtsi
++++ b/arch/arm/dts/sun50i-h6.dtsi
+@@ -15,10 +15,20 @@
+ / {
+ 	interrupt-parent = <&gic>;
  	#address-cells = <1>;
  	#size-cells = <1>;
  
@@ -290,7 +315,11 @@ diff -ruN a/arch/arm/dts/sun50i-h6.dtsi b/arch/arm/dts/sun50i-h6.dtsi
  	cpus {
  		#address-cells = <1>;
  		#size-cells = <0>;
-@@ -266,6 +276,10 @@
+ 
+ 		cpu0: cpu@0 {
+@@ -309,10 +319,14 @@
+ 
+ 			ths_calibration: thermal-sensor-calibration@14 {
  				reg = <0x14 0x8>;
  			};
  
@@ -301,7 +330,11 @@ diff -ruN a/arch/arm/dts/sun50i-h6.dtsi b/arch/arm/dts/sun50i-h6.dtsi
  			cpu_speed_grade: cpu-speed-grade@1c {
  				reg = <0x1c 0x4>;
  			};
-@@ -313,6 +327,14 @@
+ 		};
+ 
+@@ -365,10 +379,18 @@
+ 				       "PD11", "PD12", "PD13", "PD19", "PD20";
+ 				function = "emac";
  				drive-strength = <40>;
  			};
  
@@ -316,7 +349,11 @@ diff -ruN a/arch/arm/dts/sun50i-h6.dtsi b/arch/arm/dts/sun50i-h6.dtsi
  			hdmi_pins: hdmi-pins {
  				pins = "PH8", "PH9", "PH10";
  				function = "hdmi";
-@@ -333,6 +355,16 @@
+ 			};
+ 
+@@ -385,10 +407,20 @@
+ 			i2c2_pins: i2c2-pins {
+ 				pins = "PD23", "PD24";
  				function = "i2c2";
  			};
  
@@ -333,7 +370,11 @@ diff -ruN a/arch/arm/dts/sun50i-h6.dtsi b/arch/arm/dts/sun50i-h6.dtsi
  			mmc0_pins: mmc0-pins {
  				pins = "PF0", "PF1", "PF2", "PF3",
  				       "PF4", "PF5";
-@@ -592,6 +624,37 @@
+ 				function = "mmc0";
+ 				drive-strength = <30>;
+@@ -645,10 +677,41 @@
+ 			status = "disabled";
+ 			#address-cells = <1>;
  			#size-cells = <0>;
  		};
  
@@ -371,9 +412,13 @@ diff -ruN a/arch/arm/dts/sun50i-h6.dtsi b/arch/arm/dts/sun50i-h6.dtsi
  		emac: ethernet@5020000 {
  			compatible = "allwinner,sun50i-h6-emac",
  				     "allwinner,sun50i-a64-emac";
-diff -ruN a/configs/tqc_a01_defconfig b/configs/tqc_a01_defconfig
---- a/configs/tqc_a01_defconfig	1970-01-01 08:00:00.000000000 +0800
-+++ b/configs/tqc_a01_defconfig	2021-09-17 18:30:36.550576100 +0800
+ 			syscon = <&syscon>;
+ 			reg = <0x05020000 0x10000>;
+diff --git a/configs/tqc_a01_defconfig b/configs/tqc_a01_defconfig
+new file mode 100644
+index 00000000000..7cbe538ecac
+--- /dev/null
++++ b/configs/tqc_a01_defconfig
 @@ -0,0 +1,13 @@
 +CONFIG_ARM=y
 +CONFIG_ARCH_SUNXI=y
@@ -388,3 +433,6 @@ diff -ruN a/configs/tqc_a01_defconfig b/configs/tqc_a01_defconfig
 +# CONFIG_SYS_MALLOC_CLEAR_ON_INIT is not set
 +CONFIG_USB_EHCI_HCD=y
 +CONFIG_USB_OHCI_HCD=y
+-- 
+Created with Armbian build tools https://github.com/armbian/build
+
