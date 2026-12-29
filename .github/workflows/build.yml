@@ -1,4 +1,4 @@
-name: Build Armbian for TQC-A01
+name: Build & Release Armbian for TQC-A01
 
 on:
   workflow_dispatch:
@@ -11,9 +11,13 @@ on:
         description: 'Kernel branch (current/edge)'
         required: true
         default: 'current'
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
 
 permissions:
-  contents: write          # 必须显式声明，否则上传 Release 会 403
+  contents: write          # 创建 Release 必需，否则 403
 
 jobs:
   build:
@@ -46,18 +50,33 @@ jobs:
             KERNEL_CONFIGURE=no
 
       - name: Pack image
+        id: pack
         run: |
-          cd armbian-build/output/images
-          # 找到生成的 img 文件并压缩为 xz
+          cd ../armbian-build/output/images
           IMG=$(ls -1 *.img | head -n1)
-          echo "IMG_NAME=$IMG" >> $GITHUB_ENV
-          xz -T0 -9 -v "$IMG"
-          echo "打包完成: ${IMG}.xz"
+          if [ -z "$IMG" ]; then
+            echo "[ERROR] 未找到编译产物 img 文件"
+            exit 1
+          fi
+          xz -T0 -9 "$IMG"
+          echo "file=$(pwd)/${IMG}.xz" >> $GITHUB_OUTPUT
+          echo "name=${IMG}.xz" >> $GITHUB_OUTPUT
+          echo "size=$(du -h ${IMG}.xz | cut -f1)" >> $GITHUB_OUTPUT
           ls -lh
 
-      - name: Upload Image
-        uses: actions/upload-artifact@v4
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: tqc-a01-armbian-${{ github.event.inputs.release }}
-          path: armbian-build/output/images/*.img.xz
-          retention-days: 30
+          tag_name: ${{ github.event.inputs.tag }}
+          name: "TQC-A01 Armbian ${{ github.event.inputs.release }} (${{ github.event.inputs.kernel_branch }})"
+          files: ${{ steps.pack.outputs.file }}
+          body: |
+            **板子**：TQC-A01 (Allwinner H6)
+            **发行版**：${{ github.event.inputs.release }}
+            **内核分支**：${{ github.event.inputs.kernel_branch }}
+            **文件大小**：${{ steps.pack.outputs.size }}
+
+            > 烧录前请先解压：`unxz ${{ steps.pack.outputs.name }}`
+            > 再用 balenaEtcher / Rufus 写入 SD 卡
+          draft: false
+          prerelease: false
