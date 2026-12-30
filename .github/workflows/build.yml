@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       release:
-        description: 'Release (bookworm/noble/trixie)'
+        description: 'Release (trixie/resolute)'
         required: true
         default: 'trixie'
       kernel_branch:
-        description: 'Kernel branch (current/edge)'
+        description: 'Kernel branch (current/edge/legacy)'
         required: true
         default: 'current'
       tag:
