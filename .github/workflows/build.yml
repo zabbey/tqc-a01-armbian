@@ -30,7 +30,7 @@ jobs:
 
       - name: Clone Armbian build
         run: |
-          git clone -b v26.11 --depth=1 --single-branch --branch main \
+          git clone --depth=1 --single-branch --branch v26.11 \
             https://github.com/armbian/build ../armbian-build
 
       - name: Inject custom patches
