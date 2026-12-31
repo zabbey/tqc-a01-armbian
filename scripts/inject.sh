@@ -15,50 +15,56 @@ fi
 echo "[INFO] 定制源: $CUSTOM_DIR"
 echo "[INFO] 构建目录: $BUILD_DIR"
 
-# 1. 注入板子配置
+# 注入板子配置
 mkdir -p "$BUILD_DIR/config/boards"
 cp -v "$CUSTOM_DIR/boards/"*.tvb "$BUILD_DIR/config/boards/" 2>/dev/null || true
 cp -v "$CUSTOM_DIR/boards/"*.csc "$BUILD_DIR/config/boards/" 2>/dev/null || true
 
-# 2. 注入内核补丁
-if [ -d "$CUSTOM_DIR/patches/kernel" ]; then
-    mkdir -p "$BUILD_DIR/userpatches/kernel"
-    cp -rv "$CUSTOM_DIR/patches/kernel/"* "$BUILD_DIR/userpatches/kernel/"
-fi
-
-# 3. 注入 U-Boot 补丁
-if [ -d "$CUSTOM_DIR/patches/uboot" ]; then
-    mkdir -p "$BUILD_DIR/userpatches/u-boot"
-    cp -rv "$CUSTOM_DIR/patches/uboot/"* "$BUILD_DIR/userpatches/u-boot/"
-fi
-
-# 4. 注入全局配置
-if [ -f "$CUSTOM_DIR/config/lib.config" ]; then
-    cp -v "$CUSTOM_DIR/config/lib.config" "$BUILD_DIR/userpatches/lib.config"
-fi
-
-# 5. 注入 overlay 自定义文件
-if [ -d "$CUSTOM_DIR/overlay" ]; then
-    mkdir -p "$BUILD_DIR/userpatches/overlay"
-    cp -rv "$CUSTOM_DIR/overlay/"* "$BUILD_DIR/userpatches/overlay/"
-fi
-
-# 6. 注入 customize-image.sh
-if [ -f "$CUSTOM_DIR/config/customize-image.sh" ]; then
-    cp -v "$CUSTOM_DIR/config/customize-image.sh" "$BUILD_DIR/userpatches/customize-image.sh"
-    chmod +x "$BUILD_DIR/userpatches/customize-image.sh"
-fi
-
-# 7. 注入 crust 补丁
+# 注入 crust 补丁
 if [ -d "$CUSTOM_DIR/patches/crust" ]; then
     mkdir -p "$BUILD_DIR/userpatches/crust"
     cp -rv "$CUSTOM_DIR/patches/crust/"* "$BUILD_DIR/userpatches/crust/"
 fi
 
-# 8. 注入 atf 补丁
+# 注入 atf 补丁
 if [ -d "$CUSTOM_DIR/patches/atf" ]; then
     mkdir -p "$BUILD_DIR/userpatches/atf"
     cp -rv "$CUSTOM_DIR/patches/atf/"* "$BUILD_DIR/userpatches/atf/"
+fi
+
+# 注入 U-Boot 补丁
+if [ -d "$CUSTOM_DIR/patches/uboot" ]; then
+    mkdir -p "$BUILD_DIR/userpatches/u-boot"
+    cp -rv "$CUSTOM_DIR/patches/uboot/"* "$BUILD_DIR/userpatches/u-boot/"
+fi
+
+# 注入内核补丁
+if [ -d "$CUSTOM_DIR/patches/kernel" ]; then
+    mkdir -p "$BUILD_DIR/userpatches/kernel"
+    cp -rv "$CUSTOM_DIR/patches/kernel/"* "$BUILD_DIR/userpatches/kernel/"
+fi
+
+# 拷贝内核编译配置
+if [ -d "$CUSTOM_DIR/config" ]; then
+    mkdir -p "$BUILD_DIR/userpatches"
+    cp -rv "$CUSTOM_DIR/config/"* "$BUILD_DIR/userpatches/"
+fi
+
+# 注入全局配置
+if [ -f "$CUSTOM_DIR/config/lib.config" ]; then
+    cp -v "$CUSTOM_DIR/config/lib.config" "$BUILD_DIR/userpatches/lib.config"
+fi
+
+# 注入 overlay 自定义文件
+if [ -d "$CUSTOM_DIR/overlay" ]; then
+    mkdir -p "$BUILD_DIR/userpatches/overlay"
+    cp -rv "$CUSTOM_DIR/overlay/"* "$BUILD_DIR/userpatches/overlay/"
+fi
+
+# 注入 customize-image.sh
+if [ -f "$CUSTOM_DIR/config/customize-image.sh" ]; then
+    cp -v "$CUSTOM_DIR/config/customize-image.sh" "$BUILD_DIR/userpatches/customize-image.sh"
+    chmod +x "$BUILD_DIR/userpatches/customize-image.sh"
 fi
 
 echo "[OK] 定制内容注入完成"
