@@ -5,21 +5,22 @@ Subject: Patching u-boot sunxi64 files configs/taiqicat_a01_defconfig
 
 Signed-off-by: John Doe <john.doe@somewhere.on.planet>
 ---
- configs/taiqicat_a01_defconfig          |  19 +
- 1 files changed, 19 insertions(+), 0 deletion(-)
+ configs/taiqicat_a01_defconfig          |  20 +
+ 1 files changed, 20 insertions(+), 0 deletion(-)
 
 diff --git a/configs/taiqicat_a01_defconfig b/configs/taiqicat_a01_defconfig
 new file mode 100644
 index 00000000000..7cbe538ecac
 --- /dev/null
 +++ b/configs/taiqicat_a01_defconfig
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,20 @@
 +CONFIG_ARM=y
 +CONFIG_ARCH_SUNXI=y
 +CONFIG_DEFAULT_DEVICE_TREE="allwinner/sun50i-h6-taiqicat-a01"
 +CONFIG_SPL=y
 +CONFIG_MACH_SUN50I_H6=y
 +CONFIG_SUNXI_DRAM_H6_LPDDR3=y
++CONFIG_MMC0_CD_PIN="PF6"
 +CONFIG_MMC_SUNXI_SLOT_EXTRA=2
 +CONFIG_BLUETOOTH_DT_DEVICE_FIXUP="brcm,bcm43430a1-bt"
 +CONFIG_SPL_SUNXI_LED_STATUS=y
