@@ -55,4 +55,10 @@ if [ -d "$CUSTOM_DIR/patches/crust" ]; then
     cp -rv "$CUSTOM_DIR/patches/crust/"* "$BUILD_DIR/userpatches/crust/"
 fi
 
+# 8. 注入 atf 补丁
+if [ -d "$CUSTOM_DIR/patches/atf" ]; then
+    mkdir -p "$BUILD_DIR/userpatches/atf"
+    cp -rv "$CUSTOM_DIR/patches/atf/"* "$BUILD_DIR/userpatches/atf/"
+fi
+
 echo "[OK] 定制内容注入完成"
