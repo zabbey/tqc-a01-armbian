@@ -44,27 +44,16 @@ if [ -d "$CUSTOM_DIR/patches/kernel" ]; then
     cp -rv "$CUSTOM_DIR/patches/kernel/"* "$BUILD_DIR/userpatches/kernel/"
 fi
 
-# 拷贝内核编译配置
+# 注入全局配置lib.config，内核编译配置linux-sunxi64-current.config，镜像定制脚本customize-image.sh
 if [ -d "$CUSTOM_DIR/config" ]; then
     mkdir -p "$BUILD_DIR/userpatches"
     cp -rv "$CUSTOM_DIR/config/"* "$BUILD_DIR/userpatches/"
-fi
-
-# 注入全局配置
-if [ -f "$CUSTOM_DIR/config/lib.config" ]; then
-    cp -v "$CUSTOM_DIR/config/lib.config" "$BUILD_DIR/userpatches/lib.config"
 fi
 
 # 注入 overlay 自定义文件
 if [ -d "$CUSTOM_DIR/overlay" ]; then
     mkdir -p "$BUILD_DIR/userpatches/overlay"
     cp -rv "$CUSTOM_DIR/overlay/"* "$BUILD_DIR/userpatches/overlay/"
-fi
-
-# 注入 customize-image.sh
-if [ -f "$CUSTOM_DIR/config/customize-image.sh" ]; then
-    cp -v "$CUSTOM_DIR/config/customize-image.sh" "$BUILD_DIR/userpatches/customize-image.sh"
-    chmod +x "$BUILD_DIR/userpatches/customize-image.sh"
 fi
 
 echo "[OK] 定制内容注入完成"
