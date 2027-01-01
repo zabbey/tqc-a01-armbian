@@ -3,7 +3,7 @@ From: John Doe <john.doe@somewhere.on.planet>
 Date: Tue, 29 Dec 2026 23:06:14 +0000
 Subject: Patching u-boot sunxi64 files arch/arm/dts/Makefile
  arch/arm/dts/sun50i-h6-taiqicat-a01.dts arch/arm/dts/sun50i-h6.dtsi
- configs/tqc_a01_defconfig
+ configs/taiqicat_a01_defconfig
 
 Signed-off-by: John Doe <john.doe@somewhere.on.planet>
 ---
