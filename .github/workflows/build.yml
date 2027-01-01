@@ -48,10 +48,11 @@ jobs:
             BUILD_MINIMAL=yes \
             BUILD_DESKTOP=no \
             KERNEL_CONFIGURE=no
-          
-      - name: Pack image
+
+      - name: Pack image and kernel debs
         id: pack
         run: |
+          # 1) 打包镜像
           cd ../armbian-build/output/images
           IMG=$(ls -1 *.img | head -n1)
           if [ -z "$IMG" ]; then
@@ -59,20 +60,47 @@ jobs:
             exit 1
           fi
           gzip -9 -k "$IMG"
-          echo "file=$(pwd)/${IMG}.gz" >> $GITHUB_OUTPUT
+          IMG_GZ="$(pwd)/${IMG}.gz"
+          echo "file=${IMG_GZ}" >> $GITHUB_OUTPUT
           echo "name=${IMG}.gz" >> $GITHUB_OUTPUT
           echo "size=$(du -h ${IMG}.gz | cut -f1)" >> $GITHUB_OUTPUT
           ls -lh
+
+          # 2) 收集内核 deb（linux-image / linux-dtb / linux-headers 等）
+          DEB_DIR="../debs"
+          if [ ! -d "$DEB_DIR" ]; then
+            echo "[ERROR] 未找到 debs 目录: $(pwd)/$DEB_DIR"
+            exit 1
+          fi
+          # 只取内核相关 deb，避免把 u-boot / armbian-config 等无关包也传上去
+          mapfile -t KERNEL_DEBS < <(ls -1 "$DEB_DIR"/linux-image-*.deb \
+                                            "$DEB_DIR"/linux-dtb-*.deb \
+                                            "$DEB_DIR"/linux-headers-*.deb 2>/dev/null)
+          if [ ${#KERNEL_DEBS[@]} -eq 0 ]; then
+            echo "[ERROR] 未找到内核 deb 文件"
+            exit 1
+          fi
+          echo "kernel_debs<<EOF" >> $GITHUB_OUTPUT
+          for d in "${KERNEL_DEBS[@]}"; do
+            echo "$(cd "$(dirname "$d")" && pwd)/$(basename "$d")" >> $GITHUB_OUTPUT
+          done
+          echo "EOF" >> $GITHUB_OUTPUT
+          echo "kernel_count=${#KERNEL_DEBS[@]}" >> $GITHUB_OUTPUT
+          ls -lh "${KERNEL_DEBS[@]}"
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.tag }}
           name: "TQC-A01 Armbian ${{ github.event.inputs.release }} (${{ github.event.inputs.kernel_branch }})"
-          files: ${{ steps.pack.outputs.file }}
+          # 同时上传 img.gz 和内核 deb
+          files: |
+            ${{ steps.pack.outputs.file }}
+            ${{ steps.pack.outputs.kernel_debs }}
           body: |
             **发行版**：${{ github.event.inputs.release }}
             **内核分支**：${{ github.event.inputs.kernel_branch }}
-            **文件大小**：${{ steps.pack.outputs.size }}
+            **镜像大小**：${{ steps.pack.outputs.size }}
+            **内核 deb 数量**：${{ steps.pack.outputs.kernel_count }}
           draft: false
           prerelease: false
