@@ -2,12 +2,12 @@ From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: John Doe <john.doe@somewhere.on.planet>
 Date: Fri, 3 Apr 2026 00:08:06 +0000
 Subject: Patching kernel sunxi64 files arch/arm64/boot/dts/allwinner/Makefile
- arch/arm64/boot/dts/allwinner/sun50i-h6-tqc-a01.dts
+ arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts
 
 Signed-off-by: John Doe <john.doe@somewhere.on.planet>
 ---
  arch/arm64/boot/dts/allwinner/Makefile              |   3 +-
- arch/arm64/boot/dts/allwinner/sun50i-h6-tqc-a01.dts | 433 ++++++++++
+ arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts | 433 ++++++++++
  2 files changed, 435 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
@@ -20,17 +20,17 @@ index 058e29ed5..ac461bf35 100644
  dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h6-pine-h64-model-b.dtb
  dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h6-tanix-tx6.dtb
  dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h6-tanix-tx6-mini.dtb
-+dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h6-tqc-a01.dtb
++dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h6-taiqicat-a01.dtb
  dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h313-tanix-tx1.dtb
  dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h313-x96q.dtb
  dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h616-bigtreetech-cb1-manta.dtb
  dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h616-bigtreetech-pi.dtb
  dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h616-orangepi-zero2.dtb
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-tqc-a01.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-tqc-a01.dts
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts
 new file mode 100644
 index 000000000..990dd8899
 --- /dev/null
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-tqc-a01.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts
 @@ -0,0 +1,433 @@
 +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 +// Copyright (C) 2019 Ondřej Jirman <megous@megous.com>
