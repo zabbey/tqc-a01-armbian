@@ -414,11 +414,11 @@ index 6febed20cb4..1d4ce671d59 100644
  				     "allwinner,sun50i-a64-emac";
  			syscon = <&syscon>;
  			reg = <0x05020000 0x10000>;
-diff --git a/configs/tqc_a01_defconfig b/configs/tqc_a01_defconfig
+diff --git a/configs/taiqicat_a01_defconfig b/configs/taiqicat_a01_defconfig
 new file mode 100644
 index 00000000000..7cbe538ecac
 --- /dev/null
-+++ b/configs/tqc_a01_defconfig
++++ b/configs/taiqicat_a01_defconfig
 @@ -0,0 +1,13 @@
 +CONFIG_ARM=y
 +CONFIG_ARCH_SUNXI=y
