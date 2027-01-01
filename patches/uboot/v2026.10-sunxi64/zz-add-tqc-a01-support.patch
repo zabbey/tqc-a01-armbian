@@ -10,7 +10,7 @@ Signed-off-by: John Doe <john.doe@somewhere.on.planet>
  arch/arm/dts/Makefile              |   3 +-
  arch/arm/dts/sun50i-h6-taiqicat-a01.dts | 255 ++++++++++
  arch/arm/dts/sun50i-h6.dtsi        |  63 +++
- configs/tqc_a01_defconfig          |  13 +
+ configs/taiqicat_a01_defconfig          |  13 +
  4 files changed, 333 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm/dts/Makefile b/arch/arm/dts/Makefile
@@ -422,7 +422,7 @@ index 00000000000..7cbe538ecac
 @@ -0,0 +1,13 @@
 +CONFIG_ARM=y
 +CONFIG_ARCH_SUNXI=y
-+CONFIG_DEFAULT_DEVICE_TREE="allwinner/sun50i-h6-taiqicat-a01"
++CONFIG_DEFAULT_DEVICE_TREE="sun50i-h6-taiqicat-a01"
 +CONFIG_SPL=y
 +CONFIG_MACH_SUN50I_H6=y
 +CONFIG_SUNXI_DRAM_H6_LPDDR3=y
